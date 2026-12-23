@@ -1,0 +1,50 @@
+/* src/styles/theme.css */
+:root { --ink:#e6eef2; --dim:#8fa3ad; --amber:#ff7a1a; --amber2:#ff9d42; --line:#e6eef226; color-scheme:dark }
+* { box-sizing:border-box; margin:0 }
+body { color:var(--ink); font:13px/1.7 'JetBrains Mono',monospace;
+  background:radial-gradient(70% 40% at 75% 30%,#2a44504d,transparent) fixed,
+  linear-gradient(#070b0e,#101b22 55%,#182830) fixed #070b0e }
+h1,h2 { font-family:Michroma,sans-serif; font-weight:400; letter-spacing:.24em; text-transform:uppercase }
+h1 { font-size:clamp(24px,6vw,56px) }
+.hero { min-height:90svh; display:grid; place-content:center; justify-items:center; gap:18px; padding:24px; text-align:center }
+.hero p { color:var(--dim) }
+.stage { position:relative; height:100svh; display:grid; place-items:center; overflow:hidden; background:#101b22 }
+.gate { position:relative; width:100%; height:80svh }
+.gate canvas { mask-image:radial-gradient(closest-side,#000 75%,transparent) }
+.poster { position:absolute; inset:0; margin:auto; width:min(60vw,50svh); aspect-ratio:1; border-radius:50%;
+  border:1px solid var(--line); background:radial-gradient(circle at 35% 30%,#bfe0ea33,#10202899 70%) }
+.rings { position:absolute; width:min(96vw,90svh); aspect-ratio:1; border:1px dashed var(--line); border-radius:50%; pointer-events:none }
+.rings::before,.rings::after { content:''; position:absolute; top:50%; left:-12px; width:24px; border-top:1px solid var(--dim) }
+.rings::after { left:auto; right:-12px }
+.tele { position:fixed; z-index:30; top:calc(12px + env(safe-area-inset-top,0px)); left:14px; font-size:10px; letter-spacing:.2em; color:var(--dim) }
+.tele.br { top:auto; left:auto; right:14px; bottom:calc(12px + env(safe-area-inset-bottom,0px)) }
+button,select { font:inherit; color:var(--ink); background:#101b22cc; border:1px solid var(--line); border-radius:999px; padding:8px 16px; backdrop-filter:blur(24px); cursor:pointer }
+button:hover,button:focus-visible,select:focus-visible,.node.on { border-color:var(--amber); box-shadow:0 0 24px #ff7a1a66 }
+.pin { font-size:10px; white-space:nowrap; padding:2px 9px; border-color:#ff7a1a80; translate:0 -18px }
+.galaxy { position:absolute; z-index:10; width:min(94vw,72svh); aspect-ratio:1; display:grid; place-content:center; justify-items:center; gap:10px }
+.galaxy h2 { font-size:12px; text-align:center }
+.galaxy h2,.galaxy .back { position:relative; z-index:2 }
+.orbit { position:absolute; inset:0; animation:spin 60s linear infinite }
+.orbit svg { width:100%; height:100%; stroke:#e6eef240; stroke-width:.2 }
+.node { position:absolute; z-index:3; translate:-50% -50%; display:grid; border-radius:18px; text-transform:capitalize; animation:spin 60s linear infinite reverse }
+.node b { color:var(--amber2) }
+.node.gone { visibility:hidden }
+@keyframes spin { to { rotate:360deg } }
+.shatter { position:fixed; inset:0; width:100%; height:100%; z-index:20; pointer-events:none }
+.card { position:absolute; z-index:15; width:min(90vw,380px); padding:28px; display:grid; gap:12px; text-align:center; border:1px solid var(--line); border-radius:24px; background:#101b22d9; backdrop-filter:blur(24px) }
+.cap { text-transform:capitalize; color:var(--dim) }
+.phone { font-size:20px }
+.otp { font-size:40px; letter-spacing:.25em; color:var(--amber2); text-shadow:0 0 24px #ff7a1a99 }
+.cta { background:var(--amber); color:#070b0e; font-weight:700 }
+.warn,.note { color:var(--amber2) }
+.note { position:absolute; z-index:16; top:44px; padding:0 20px; text-align:center }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important } }
+.search { position:absolute; z-index:18; top:calc(44px + env(safe-area-inset-top,0px)); width:min(92vw,340px) }
+.search input { width:100%; font:inherit; font-size:16px; color:var(--ink); background:#101b22e6; border:1px solid var(--line); border-radius:999px; padding:8px 16px }
+.search input:focus { outline:1px solid var(--amber) }
+.search ul { list-style:none; padding:6px 0 0; display:grid; gap:4px }
+.search li button { width:100%; display:flex; justify-content:space-between; gap:12px; text-align:left }
+.search b { color:var(--amber2) }
+.node small { font-size:9px; color:var(--dim) }
+.node:disabled:not(.on) { opacity:.5 }
+.note { top:auto; bottom:48px }

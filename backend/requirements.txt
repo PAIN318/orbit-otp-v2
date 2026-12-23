@@ -1,0 +1,5 @@
+# backend/requirements.txt
+flask
+flask-cors
+gunicorn
+requests
